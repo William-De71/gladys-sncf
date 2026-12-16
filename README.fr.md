@@ -127,7 +127,7 @@ sequenceDiagram
   participant S as API SNCF
   U->>G: Configuration (clé, trajets) et enregistrement
   G->>I: configuration mise à jour
-  I->>S: places / stop_areas (gares, une fois)
+  I->>S: pt_objects / stop_areas (gares, une fois)
   I->>G: publishDiscoveredDevices
   U->>G: onglet Découverte : ajout de l'appareil
   G->>I: appareil créé
@@ -171,8 +171,10 @@ les gares correspondantes avec leur identifiant, à coller dans un champ de traj
 
 ## Fonctionnement
 
-**Gares.** Un nom est cherché une fois (`places?type[]=stop_area`, premier résultat) et mémorisé dans
-`/data/stations.json` ; un code UIC ou un identifiant est vérifié par `stop_areas/<id>`. Des zones d'arrêt, jamais
+**Gares.** Un nom est cherché une fois (`pt_objects?type[]=stop_area`, premier résultat ; `places` refuse des clés valides
+depuis le 24 novembre 2026) et mémorisé dans `/data/stations.json`. Un code UIC, ou un ancien identifiant
+`stop_area:SNCF:<code>`, est cherché sur les quais (`stop_points?filter=stop_point.has_code(UIC,<code>)`), un identifiant
+est vérifié par `stop_areas/<id>`. Des zones d'arrêt, jamais
 des points d'arrêt : un point d'arrêt est un quai pour un type de train et manque les autres.
 
 **Trains.** `journeys` entre les deux zones d'arrêt avec `max_nb_transfers=0` et `direct_path=none` ; le train est

@@ -120,7 +120,7 @@ sequenceDiagram
   participant S as SNCF API
   U->>G: Configuration (key, trips) and save
   G->>I: config updated
-  I->>S: places / stop_areas (stations, once)
+  I->>S: pt_objects / stop_areas (stations, once)
   I->>G: publishDiscoveredDevices
   U->>G: Discover tab: add the device
   G->>I: device created
@@ -163,8 +163,9 @@ the matching stations with their ids, to paste in a trip field).
 
 ## How it works
 
-**Stations.** A name is searched once (`places?type[]=stop_area`, first result) and remembered in
-`/data/stations.json`; a UIC code or an id is checked with `stop_areas/<id>`. Stop areas, never stop points: a stop
+**Stations.** A name is searched once (`pt_objects?type[]=stop_area`, first result; `places` refuses valid keys since 24
+November 2026) and remembered in `/data/stations.json`. A UIC code, or an old `stop_area:SNCF:<code>` id, is looked up on
+the stop points (`stop_points?filter=stop_point.has_code(UIC,<code>)`), an id is checked with `stop_areas/<id>`. Stop areas, never stop points: a stop
 point is one platform for one kind of train and misses the others.
 
 **Trains.** `journeys` between the two stop areas with `max_nb_transfers=0` and `direct_path=none`; the train is

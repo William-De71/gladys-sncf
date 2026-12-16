@@ -1,0 +1,1964 @@
+{
+  "context": {
+    "car_direct_path": {
+      "co2_emission": { "value": 22840.3738852895, "unit": "gEC" },
+      "air_pollutants": { "unit": "g", "values": { "nox": 40.458, "pm": 5.1492 } }
+    },
+    "current_datetime": "20261203T193729",
+    "timezone": "Europe/Paris"
+  },
+  "journeys": [
+    {
+      "duration": 5040,
+      "nb_transfers": 0,
+      "departure_date_time": "20261203T195000",
+      "arrival_date_time": "20261203T211400",
+      "requested_date_time": "20261203T193729",
+      "type": "best",
+      "status": "SIGNIFICANT_DELAYS",
+      "tags": ["walking", "ecologic"],
+      "co2_emission": { "value": 2890.8544, "unit": "gEC" },
+      "air_pollutants": { "unit": "g", "values": { "nox": 0, "pm": 0 } },
+      "durations": {
+        "total": 5040,
+        "walking": 0,
+        "bike": 0,
+        "car": 0,
+        "ridesharing": 0,
+        "taxi": 0
+      },
+      "distances": { "walking": 0, "bike": 0, "car": 0, "ridesharing": 0, "taxi": 0 },
+      "fare": {
+        "found": false,
+        "total": { "value": "0.0" },
+        "links": [
+          {
+            "templated": false,
+            "rel": "tickets",
+            "internal": true,
+            "type": "ticket",
+            "id": "unknown_ticket_5_0"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "LcVHUEJoJGUp8KkUHpQfqY_0",
+          "duration": 0,
+          "co2_emission": { "value": 0, "unit": "gEC" },
+          "departure_date_time": "20261203T195000",
+          "arrival_date_time": "20261203T195000",
+          "to": {
+            "id": "stop_point:SNC:VSP:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:",
+            "name": "Lyon Part Dieu (Lyon)",
+            "quality": 0,
+            "stop_point": {
+              "id": "stop_point:SNC:VSP:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:",
+              "name": "Lyon Part Dieu",
+              "codes": [
+                { "type": "UIC", "value": "87723197" },
+                {
+                  "type": "netex_monomodal_stopplace",
+                  "value": "FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:"
+                },
+                {
+                  "type": "netex_quay",
+                  "value": "VSP:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:"
+                },
+                { "type": "source", "value": "FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:" }
+              ],
+              "label": "Lyon Part Dieu (Lyon)",
+              "coord": { "lon": "4.859409", "lat": "45.760596" },
+              "links": [],
+              "administrative_regions": [
+                {
+                  "id": "admin:fr:69123",
+                  "name": "Lyon",
+                  "level": 8,
+                  "zip_code": "",
+                  "label": "Lyon",
+                  "insee": "69123",
+                  "coord": { "lon": "4.832011", "lat": "45.757813" }
+                },
+                {
+                  "id": "admin:fr:69383",
+                  "name": "Lyon 3e Arrondissement",
+                  "level": 9,
+                  "zip_code": "69003",
+                  "label": "Lyon 3e Arrondissement (69003)",
+                  "insee": "69383",
+                  "coord": { "lon": "4.862285", "lat": "45.755554" }
+                }
+              ],
+              "stop_area": {
+                "id": "stop_area:SNC:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:",
+                "name": "Lyon Part Dieu",
+                "codes": [
+                  { "type": "source", "value": "FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:" }
+                ],
+                "timezone": "Europe/Paris",
+                "label": "Lyon Part Dieu (Lyon)",
+                "coord": { "lon": "4.859409", "lat": "45.760596" },
+                "links": []
+              },
+              "equipments": ["has_bike_accepted"],
+              "address": {
+                "id": "4.859409;45.760596",
+                "name": "Place Charles Beraudier",
+                "house_number": 9,
+                "coord": { "lon": "4.859409", "lat": "45.760596" },
+                "label": "9 Place Charles Beraudier (Lyon)"
+              }
+            },
+            "embedded_type": "stop_point"
+          },
+          "from": {
+            "id": "stop_area:SNC:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:",
+            "name": "Lyon Part Dieu (Lyon)",
+            "quality": 0,
+            "embedded_type": "stop_area",
+            "stop_area": {
+              "id": "stop_area:SNC:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:",
+              "coord": { "lat": "45.760596", "lon": "4.859409" },
+              "label": "Lyon Part Dieu (Lyon)",
+              "name": "Lyon Part Dieu",
+              "administrative_regions": [
+                {
+                  "id": "admin:fr:69123",
+                  "insee": "69123",
+                  "name": "Lyon",
+                  "label": "Lyon",
+                  "level": 8,
+                  "coord": { "lon": "4.8320114", "lat": "45.7578137" },
+                  "zip_code": ""
+                },
+                {
+                  "id": "admin:osm:relation:4850450",
+                  "insee": "69M",
+                  "name": "Métropole de Lyon",
+                  "label": "Métropole de Lyon",
+                  "level": 6,
+                  "coord": { "lon": "4.8320114", "lat": "45.7578137" },
+                  "zip_code": ""
+                },
+                {
+                  "id": "admin:osm:relation:3792877",
+                  "insee": "84",
+                  "name": "Auvergne-Rhône-Alpes",
+                  "label": "Auvergne-Rhône-Alpes",
+                  "level": 4,
+                  "coord": { "lon": "4.8320114", "lat": "45.7578137" },
+                  "zip_code": ""
+                },
+                {
+                  "id": "admin:osm:relation:2202162",
+                  "insee": "",
+                  "name": "France",
+                  "label": "France",
+                  "level": 2,
+                  "coord": { "lon": "2.3483915", "lat": "48.8534951" },
+                  "zip_code": ""
+                }
+              ],
+              "timezone": "",
+              "commercial_modes": [
+                { "id": "commercial_mode:Coach", "name": "Autocar" },
+                { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                { "id": "commercial_mode:Train", "name": "Train" },
+                { "id": "commercial_mode:InterregionalRail", "name": "TER" },
+                { "id": "commercial_mode:LongDistance", "name": "Intercités" }
+              ],
+              "physical_modes": [
+                { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                { "id": "physical_mode:LongDistanceTrain", "name": "Train" }
+              ],
+              "comment": null,
+              "codes": [
+                { "type": "source", "value": "FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:" }
+              ],
+              "lines": [
+                {
+                  "id": "line:SNC:FR:Line::58E6B1CC-5FD9-4B7D-93CA-05062BA23E9C:",
+                  "name": "Lille Lyon TGV",
+                  "code": "001A",
+                  "commercial_mode": { "id": "commercial_mode:Train", "name": "Train" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::f9f3d95d-23b3-49cc-9737-a0bc45596369:",
+                    "name": "Nord"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::A6C76228-9224-4C48-8B92-80FC80F093E2:",
+                  "name": "Lille - Mediterranee TGV",
+                  "code": "001B",
+                  "commercial_mode": { "id": "commercial_mode:Train", "name": "Train" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::f9f3d95d-23b3-49cc-9737-a0bc45596369:",
+                    "name": "Nord"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::237820F0-01B1-49D5-AB3A-3ACA662E322E:",
+                  "name": "Lyon - PACA",
+                  "code": "041F",
+                  "commercial_mode": { "id": "commercial_mode:Train", "name": "Train" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::160c6f7f-5efe-41f1-8c58-afaf01b93474:",
+                    "name": "Sud-Est"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::2AA7BAB5-03F9-465F-A91C-947819FBBB7D:",
+                  "name": "Lyon - LR",
+                  "code": "041G",
+                  "commercial_mode": { "id": "commercial_mode:Train", "name": "Train" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::160c6f7f-5efe-41f1-8c58-afaf01b93474:",
+                    "name": "Sud-Est"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::19ea029b-6782-421a-8481-7470f5718e47:",
+                  "name": "Lux/Alsace/Loraine - Paca",
+                  "code": "071A",
+                  "commercial_mode": { "id": "commercial_mode:Train", "name": "Train" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::0128dbd0-8448-48b0-bbdf-1b3c68856193:",
+                    "name": "Est"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::4FA25873-A63A-4A2D-B62F-EF950E45D8A9:",
+                  "name": "Lux/Alsace/Loraine - LR",
+                  "code": "071B",
+                  "commercial_mode": { "id": "commercial_mode:LongDistance", "name": "Intercités" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::0128dbd0-8448-48b0-bbdf-1b3c68856193:",
+                    "name": "Est"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::8753D4FA-06CF-49A8-B412-13F55FD4A1A8:",
+                  "name": "Bretagne - Sud Est TGV",
+                  "code": "081A",
+                  "commercial_mode": { "id": "commercial_mode:Train", "name": "Train" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::160c6f7f-5efe-41f1-8c58-afaf01b93474:",
+                    "name": "Sud-Est"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::3544567F-7F17-4253-85BB-D1E6A7B27A9A:",
+                  "name": "Pays de la Loire - Sud Est TGV",
+                  "code": "081B",
+                  "commercial_mode": { "id": "commercial_mode:Train", "name": "Train" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::160c6f7f-5efe-41f1-8c58-afaf01b93474:",
+                    "name": "Sud-Est"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::6CC8BBE5-9508-49DB-95CD-797616EA49C6:",
+                  "name": "Normandie - PACA - Alpes",
+                  "code": "081C",
+                  "commercial_mode": { "id": "commercial_mode:Train", "name": "Train" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::160c6f7f-5efe-41f1-8c58-afaf01b93474:",
+                    "name": "Sud-Est"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::E0963513-61D7-4A56-B1CD-F346C024AB89:",
+                  "name": "Atlantique - Alpes TGV",
+                  "code": "081G",
+                  "commercial_mode": { "id": "commercial_mode:Train", "name": "Train" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::160c6f7f-5efe-41f1-8c58-afaf01b93474:",
+                    "name": "Sud-Est"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::8ba8a419-03e7-45ba-aef8-33b50dc5179b:",
+                  "name": "Nantes - Lyon",
+                  "code": "121A",
+                  "commercial_mode": { "id": "commercial_mode:Coach", "name": "Autocar" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::071633ea-5034-4801-bc0c-e0a2735314aa:",
+                    "name": "Lignes d'aménagement du territoire"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::3a1267b1-49c6-4806-b925-e51eeb9c0dc7:",
+                  "name": "Metz - Lyon",
+                  "code": "190A",
+                  "commercial_mode": { "id": "commercial_mode:Coach", "name": "Autocar" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::109d3a6f-6280-47ed-a018-05f415530fa7:",
+                    "name": "Intercités Nantes"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::1742229F-2537-44C3-AECF-56329802E847:",
+                  "name": "Paris - IDF - Nancy",
+                  "code": "333B",
+                  "commercial_mode": { "id": "commercial_mode:Train", "name": "Train" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::1fbd982d-5b1c-4199-a393-57b1949af677:",
+                    "name": "OUIGO"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::CEF7AF34-67BB-4735-B487-128F1E5EA4FA:",
+                  "name": "IS Nord Sud",
+                  "code": "533A",
+                  "commercial_mode": { "id": "commercial_mode:Train", "name": "Train" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::1fbd982d-5b1c-4199-a393-57b1949af677:",
+                    "name": "OUIGO"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::5B76AFB9-244D-4AC6-9720-8142DC7F6A91:",
+                  "name": "Paris - Lyon TGV",
+                  "code": "601A",
+                  "commercial_mode": { "id": "commercial_mode:Train", "name": "Train" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::160c6f7f-5efe-41f1-8c58-afaf01b93474:",
+                    "name": "Sud-Est"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::7B14F95D-1FA0-4908-B4C6-18EB63888CD7:",
+                  "name": "Paris - Saint-Etienne TGV",
+                  "code": "601B",
+                  "commercial_mode": { "id": "commercial_mode:Train", "name": "Train" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::160c6f7f-5efe-41f1-8c58-afaf01b93474:",
+                    "name": "Sud-Est"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::7FADFAB2-C52C-4C0F-A4AF-8E15C7C8C9F8:",
+                  "name": "Paris - Lyon",
+                  "code": "633D",
+                  "commercial_mode": { "id": "commercial_mode:Train", "name": "Train" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::1fbd982d-5b1c-4199-a393-57b1949af677:",
+                    "name": "OUIGO"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::C334E47F-9ED2-41C8-A982-B65905393604:",
+                  "name": "Lyon - Marseille",
+                  "code": "633E",
+                  "commercial_mode": { "id": "commercial_mode:Train", "name": "Train" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::1fbd982d-5b1c-4199-a393-57b1949af677:",
+                    "name": "OUIGO"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::121B7403-1F4D-4CC9-A54F-0B060AF03D49:",
+                  "name": "Lyon - Montpellier",
+                  "code": "633F",
+                  "commercial_mode": { "id": "commercial_mode:Train", "name": "Train" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::1fbd982d-5b1c-4199-a393-57b1949af677:",
+                    "name": "OUIGO"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::884A662A-9CC9-4133-94A5-88B4AE5206FD:",
+                  "name": "Francfort - Marseille",
+                  "code": "671A",
+                  "commercial_mode": { "id": "commercial_mode:Train", "name": "Train" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::7476e252-a9c9-4e69-87fd-48781eb62425:",
+                    "name": "ALLEO"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::45E281C7-AC50-4A23-9B9F-F73234118E78:",
+                  "name": "Lyon Perrache - Lyon Part Dieu - Roanne",
+                  "code": "C12",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                    { "id": "physical_mode:Coach", "name": "Autocar" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "0749FF",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::D9E3C2B3-FD86-4C45-9998-2922E320C3A2:",
+                  "name": "Lyon Part Dieu - Mâcon",
+                  "code": "C15",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                    { "id": "physical_mode:Coach", "name": "Autocar" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "0749FF",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::6349C213-7B19-4078-BF2B-43CBECDA9545:",
+                  "name": "Ambérieu - Saint-Étienne",
+                  "code": "C18",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                    { "id": "physical_mode:Coach", "name": "Autocar" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "0749FF",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::BE0A8D1F-C84D-4D75-87C8-D89DF19D1D40:",
+                  "name": "Lyon Perrache - Lyon Part Dieu - Bourg En Bresse",
+                  "code": "C23",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                    { "id": "physical_mode:Coach", "name": "Autocar" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "0749FF",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::B6EA9961-71EE-4D2E-9A72-345763D83770:",
+                  "name": "Lyon Part Dieu - Genève Cornavin",
+                  "code": "K1+",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                    { "id": "physical_mode:Coach", "name": "Autocar" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "BF005F",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::D79097CD-B3F9-4C30-8676-74078751808C:",
+                  "name": "Lyon Perrache - Lyon Part Dieu - Clermont-Ferrand",
+                  "code": "K2",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "BF005F",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::872509D5-9DC9-4F24-8BB0-3716CA6C6F27:",
+                  "name": "Lyon Part Dieu - Chambery",
+                  "code": "K3",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                    { "id": "physical_mode:Coach", "name": "Autocar" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "BF005F",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::5CE372B6-CE7D-4780-B4F8-F5979FED5405:",
+                  "name": "Lyon Part Dieu - Avignon",
+                  "code": "K4",
+                  "commercial_mode": { "id": "commercial_mode:InterregionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "BF005F",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::D02BC35E-F58E-45E7-968F-42B8AB630E6E:",
+                  "name": "Lyon Part Dieu - Grenoble",
+                  "code": "K6",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                    { "id": "physical_mode:Coach", "name": "Autocar" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "BF005F",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::B10C45A0-C32C-4232-85F2-4BB81B810084:",
+                  "name": "Paris - Lyon P D",
+                  "code": "K7",
+                  "commercial_mode": { "id": "commercial_mode:InterregionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                    { "id": "physical_mode:Coach", "name": "Autocar" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::CE906299-BFE3-4BC2-95DF-AB1849341B0F:",
+                    "name": "TER Bourgogne - Franche-Comté"
+                  },
+                  "color": "BF005F",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::27A3C9CC-526E-4121-8CF9-7C00D4652BCC:",
+                  "name": "Lyon - Besançon - Belfort (interrégional)",
+                  "code": "K13",
+                  "commercial_mode": { "id": "commercial_mode:InterregionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::CE906299-BFE3-4BC2-95DF-AB1849341B0F:",
+                    "name": "TER Bourgogne - Franche-Comté"
+                  },
+                  "color": "BF005F",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::C333995A-51A2-4A1C-ABC7-55A7460AB17B:",
+                  "name": "Lyon Part Dieu - Avignon - Marseille",
+                  "code": "K14",
+                  "commercial_mode": { "id": "commercial_mode:InterregionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                    { "id": "physical_mode:Coach", "name": "Autocar" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "BF005F",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::2993074B-2B66-490B-B4C2-5593D87237FB:",
+                  "name": "Lyon Part Dieu - Chambery",
+                  "code": "K16",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "BF005F",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::6F1D7ABC-B729-498A-B3BD-DE55587C60E2:",
+                  "name": "Lyon Part Dieu - Annecy",
+                  "code": "K23",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                    { "id": "physical_mode:Coach", "name": "Autocar" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "BF005F",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::872DCA7D-6C9D-4E8C-8A79-C252C8957BD3:",
+                  "name": "Lyon Part Dieu - Chambéry - Modane FT",
+                  "code": "K31",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "BF005F",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::5aa9a0b2-0231-4d92-869e-0e5a6e6d8e0c:",
+                  "name": "Nevers - Moulins - Paray-le-Monial - Lyon",
+                  "code": "K31",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                    { "id": "physical_mode:Coach", "name": "Autocar" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::CE906299-BFE3-4BC2-95DF-AB1849341B0F:",
+                    "name": "TER Bourgogne - Franche-Comté"
+                  },
+                  "color": "BF005F",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::caef5104-9fa8-453f-92ae-6d9b4c3b5df4:",
+                  "name": "Lyon Perrache - Lyon Part-Dieu - Bourg-en-Bresse",
+                  "code": "K33",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "BF005F",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::3CA3AA2F-D938-47FC-854D-29CAF6919A16:",
+                  "name": "Lyon Part Dieu - Chambéry - Bourg St-Maurice FT",
+                  "code": "K41",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "BF005F",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::B34D17D8-9A2E-4606-8190-AAA5336821FA:",
+                  "name": "Lyon Part Dieu - St-Gervais Les Bains",
+                  "code": "K43",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "BF005F",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::fa2002df-4eab-4035-87a0-4c030f916558:",
+                  "name": "Lyon Part-Dieu - Valence",
+                  "code": "K54",
+                  "commercial_mode": { "id": "commercial_mode:InterregionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "BF005F",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::d1bc94ff-90a2-45c6-9617-258fb5f8f54a:",
+                  "name": "Mâcon - Lyon Perrache - Valence",
+                  "code": "K64",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                    { "id": "physical_mode:Coach", "name": "Autocar" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "BF005F",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::9F274BE1-3158-4AD4-9B2F-5D1AC4DBCE72:",
+                  "name": "Lyon Perrache - Lyon Part Dieu - Paray - Nevers - Tours",
+                  "code": "P2",
+                  "commercial_mode": { "id": "commercial_mode:InterregionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                    { "id": "physical_mode:Coach", "name": "Autocar" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "006600",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::9E8A0A7B-FC96-452D-B101-08ACAC5E1547:",
+                  "name": "Nevers - Lozanne",
+                  "code": "P2",
+                  "commercial_mode": { "id": "commercial_mode:InterregionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                    { "id": "physical_mode:Coach", "name": "Autocar" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::CE906299-BFE3-4BC2-95DF-AB1849341B0F:",
+                    "name": "TER Bourgogne - Franche-Comté"
+                  },
+                  "color": "006600",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::AA458197-5792-4FC6-A6CA-4B6EA3876108:",
+                  "name": "Besançon - Lyon P D",
+                  "code": "P33",
+                  "commercial_mode": { "id": "commercial_mode:InterregionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::CE906299-BFE3-4BC2-95DF-AB1849341B0F:",
+                    "name": "TER Bourgogne - Franche-Comté"
+                  },
+                  "color": "006600",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::85c9b33c-99d6-4eb1-9be9-9ace0179c60d:",
+                  "name": "Lyon-Perrache - Lons-le-Saunier",
+                  "code": "P33",
+                  "commercial_mode": { "id": "commercial_mode:InterregionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "006600",
+                  "text_color": "FFFFFF"
+                }
+              ]
+            }
+          },
+          "geojson": {
+            "type": "LineString",
+            "coordinates": [
+              [4.859409, 45.760596],
+              [4.859409, 45.760596]
+            ],
+            "properties": [{ "length": 0 }]
+          },
+          "mode": "walking",
+          "type": "crow_fly",
+          "links": []
+        },
+        {
+          "id": "section_5_0",
+          "duration": 5040,
+          "co2_emission": { "value": 2890.8544, "unit": "gEC" },
+          "departure_date_time": "20261203T195000",
+          "arrival_date_time": "20261203T211400",
+          "base_departure_date_time": "20261203T194500",
+          "base_arrival_date_time": "20261203T210900",
+          "data_freshness": "realtime",
+          "to": {
+            "id": "stop_point:SNC:VSP:FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:",
+            "name": "Grenoble (Grenoble)",
+            "quality": 0,
+            "stop_point": {
+              "id": "stop_point:SNC:VSP:FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:",
+              "name": "Grenoble",
+              "codes": [
+                { "type": "UIC", "value": "87747006" },
+                {
+                  "type": "netex_monomodal_stopplace",
+                  "value": "FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:"
+                },
+                {
+                  "type": "netex_quay",
+                  "value": "VSP:FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:"
+                },
+                { "type": "source", "value": "FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:" }
+              ],
+              "label": "Grenoble (Grenoble)",
+              "coord": { "lon": "5.714548", "lat": "45.191491" },
+              "links": [],
+              "administrative_regions": [
+                {
+                  "id": "admin:fr:38185",
+                  "name": "Grenoble",
+                  "level": 8,
+                  "zip_code": "38000;38100",
+                  "label": "Grenoble (38000-38100)",
+                  "insee": "38185",
+                  "coord": { "lon": "5.735781", "lat": "45.18756" }
+                },
+                {
+                  "id": "admin:osm:relation:1186180",
+                  "name": "Secteur 1",
+                  "level": 10,
+                  "zip_code": "38000",
+                  "label": "Secteur 1 (38000)",
+                  "insee": "",
+                  "coord": { "lon": "5.704405", "lat": "45.19613" }
+                }
+              ],
+              "stop_area": {
+                "id": "stop_area:SNC:FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:",
+                "name": "Grenoble",
+                "codes": [
+                  {
+                    "type": "secondary_id",
+                    "value": "SNC:FR::LMO:8cbda370-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  { "type": "source", "value": "FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:" },
+                  { "type": "source", "value": "FR::LMO:8cbda370-cb0a-11e8-8bfa-f784c1c7c611:" }
+                ],
+                "timezone": "Europe/Paris",
+                "label": "Grenoble (Grenoble)",
+                "coord": { "lon": "5.714548", "lat": "45.191491" },
+                "links": []
+              },
+              "equipments": ["has_bike_accepted"],
+              "address": {
+                "id": "5.714548;45.191491",
+                "name": "Place de la Gare",
+                "house_number": 9,
+                "coord": { "lon": "5.714548", "lat": "45.191491" },
+                "label": "9 Place de la Gare (Grenoble)"
+              }
+            },
+            "embedded_type": "stop_point"
+          },
+          "from": {
+            "id": "stop_point:SNC:VSP:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:",
+            "name": "Lyon Part Dieu (Lyon)",
+            "quality": 0,
+            "stop_point": {
+              "id": "stop_point:SNC:VSP:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:",
+              "name": "Lyon Part Dieu",
+              "codes": [
+                { "type": "UIC", "value": "87723197" },
+                {
+                  "type": "netex_monomodal_stopplace",
+                  "value": "FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:"
+                },
+                {
+                  "type": "netex_quay",
+                  "value": "VSP:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:"
+                },
+                { "type": "source", "value": "FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:" }
+              ],
+              "label": "Lyon Part Dieu (Lyon)",
+              "coord": { "lon": "4.859409", "lat": "45.760596" },
+              "links": [],
+              "administrative_regions": [
+                {
+                  "id": "admin:fr:69123",
+                  "name": "Lyon",
+                  "level": 8,
+                  "zip_code": "",
+                  "label": "Lyon",
+                  "insee": "69123",
+                  "coord": { "lon": "4.832011", "lat": "45.757813" }
+                },
+                {
+                  "id": "admin:fr:69383",
+                  "name": "Lyon 3e Arrondissement",
+                  "level": 9,
+                  "zip_code": "69003",
+                  "label": "Lyon 3e Arrondissement (69003)",
+                  "insee": "69383",
+                  "coord": { "lon": "4.862285", "lat": "45.755554" }
+                }
+              ],
+              "stop_area": {
+                "id": "stop_area:SNC:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:",
+                "name": "Lyon Part Dieu",
+                "codes": [
+                  { "type": "source", "value": "FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:" }
+                ],
+                "timezone": "Europe/Paris",
+                "label": "Lyon Part Dieu (Lyon)",
+                "coord": { "lon": "4.859409", "lat": "45.760596" },
+                "links": []
+              },
+              "equipments": ["has_bike_accepted"],
+              "address": {
+                "id": "4.859409;45.760596",
+                "name": "Place Charles Beraudier",
+                "house_number": 9,
+                "coord": { "lon": "4.859409", "lat": "45.760596" },
+                "label": "9 Place Charles Beraudier (Lyon)"
+              }
+            },
+            "embedded_type": "stop_point"
+          },
+          "additional_informations": ["regular"],
+          "geojson": {
+            "type": "LineString",
+            "coordinates": [
+              [4.859409, 45.760596],
+              [5.150785, 45.627619],
+              [5.273362, 45.583982],
+              [5.449582, 45.560287],
+              [5.594959, 45.364034],
+              [5.714548, 45.191491]
+            ],
+            "properties": [{ "length": 97664 }]
+          },
+          "type": "public_transport",
+          "display_informations": {
+            "commercial_mode": "TER",
+            "network": "TER Auvergne - Rhône-Alpes",
+            "direction": "Grenoble (Grenoble)",
+            "label": "K6",
+            "color": "BF005F",
+            "code": "K6",
+            "headsign": "Grenoble",
+            "name": "Lyon Part Dieu - Grenoble",
+            "links": [
+              {
+                "templated": false,
+                "rel": "disruptions",
+                "internal": true,
+                "type": "disruption",
+                "id": "077e053b-351b-4ff2-8c30-64d6429510a9"
+              },
+              {
+                "templated": false,
+                "rel": "terminus",
+                "internal": true,
+                "type": "stop_area",
+                "id": "stop_area:SNC:FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:"
+              }
+            ],
+            "text_color": "FFFFFF",
+            "trip_short_name": "17639",
+            "company": "SNCF VOYAGEURS",
+            "description": "",
+            "physical_mode": "Train Transilien",
+            "equipments": ["has_bike_accepted"]
+          },
+          "links": [
+            {
+              "type": "company",
+              "id": "company:SNC:FR:Operator::07B82396-04B1-48F0-84BF-36C7F1B81442:"
+            },
+            {
+              "type": "vehicle_journey",
+              "id": "vehicle_journey:SNC:FR:ServiceJourney::SN17639FERRE_13539648:RealTime:8eb34f73-9880-4547-8be3-481944a37507"
+            },
+            { "type": "line", "id": "line:SNC:FR:Line::D02BC35E-F58E-45E7-968F-42B8AB630E6E:" },
+            { "type": "route", "id": "route:SNC:FR:Route::f7383fa0-7c7d-4b9f-affb-344679c291f6:" },
+            { "type": "commercial_mode", "id": "commercial_mode:RegionalRail" },
+            { "type": "physical_mode", "id": "physical_mode:LocalTrain" },
+            {
+              "type": "network",
+              "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:"
+            },
+            {
+              "templated": false,
+              "rel": "tickets",
+              "internal": true,
+              "type": "ticket",
+              "id": "unknown_ticket_5_0"
+            }
+          ],
+          "stop_date_times": [
+            {
+              "departure_date_time": "20261203T195000",
+              "base_departure_date_time": "20261203T194500",
+              "arrival_date_time": "20261203T195000",
+              "base_arrival_date_time": "20261203T194500",
+              "stop_point": {
+                "id": "stop_point:SNC:VSP:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:",
+                "name": "Lyon Part Dieu",
+                "codes": [
+                  { "type": "UIC", "value": "87723197" },
+                  {
+                    "type": "netex_monomodal_stopplace",
+                    "value": "FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  {
+                    "type": "netex_quay",
+                    "value": "VSP:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  { "type": "source", "value": "FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:" }
+                ],
+                "label": "Lyon Part Dieu (Lyon)",
+                "coord": { "lon": "4.859409", "lat": "45.760596" },
+                "links": [],
+                "equipments": ["has_bike_accepted"],
+                "address": {
+                  "id": "4.859409;45.760596",
+                  "name": "Place Charles Beraudier",
+                  "house_number": 9,
+                  "coord": { "lon": "4.859409", "lat": "45.760596" },
+                  "label": "9 Place Charles Beraudier (Lyon)"
+                }
+              },
+              "additional_informations": [],
+              "links": []
+            },
+            {
+              "departure_date_time": "20261203T200800",
+              "base_departure_date_time": "20261203T200300",
+              "arrival_date_time": "20261203T200700",
+              "base_arrival_date_time": "20261203T200200",
+              "stop_point": {
+                "id": "stop_point:SNC:VSP:FR::LMU:8d9565d0-cb0a-11e8-8bfa-f784c1c7c611:",
+                "name": "La Verpillière",
+                "codes": [
+                  { "type": "UIC", "value": "87723395" },
+                  {
+                    "type": "netex_monomodal_stopplace",
+                    "value": "FR::LMU:8d9565d0-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  {
+                    "type": "netex_quay",
+                    "value": "VSP:FR::LMU:8d9565d0-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  { "type": "source", "value": "FR::LMU:8d9565d0-cb0a-11e8-8bfa-f784c1c7c611:" }
+                ],
+                "label": "La Verpillière (La Verpillière)",
+                "coord": { "lon": "5.150785", "lat": "45.627619" },
+                "links": [],
+                "equipments": ["has_bike_accepted"],
+                "address": {
+                  "id": "5.150785;45.627619",
+                  "name": "Avenue de la Gare",
+                  "house_number": 615,
+                  "coord": { "lon": "5.150785", "lat": "45.627619" },
+                  "label": "615 Avenue de la Gare (La Verpillière)"
+                }
+              },
+              "additional_informations": [],
+              "links": []
+            },
+            {
+              "departure_date_time": "20261203T201600",
+              "base_departure_date_time": "20261203T201100",
+              "arrival_date_time": "20261203T201400",
+              "base_arrival_date_time": "20261203T200900",
+              "stop_point": {
+                "id": "stop_point:SNC:VSP:FR::LMU:6dfeb280-cb0a-11e8-8bfa-f784c1c7c611:",
+                "name": "Bourgoin-Jallieu",
+                "codes": [
+                  { "type": "UIC", "value": "87723429" },
+                  {
+                    "type": "netex_monomodal_stopplace",
+                    "value": "FR::LMU:6dfeb280-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  {
+                    "type": "netex_quay",
+                    "value": "VSP:FR::LMU:6dfeb280-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  { "type": "source", "value": "FR::LMU:6dfeb280-cb0a-11e8-8bfa-f784c1c7c611:" }
+                ],
+                "label": "Bourgoin-Jallieu (Bourgoin-Jallieu)",
+                "coord": { "lon": "5.273362", "lat": "45.583982" },
+                "links": [],
+                "equipments": ["has_bike_accepted"],
+                "address": {
+                  "id": "5.273362;45.583982",
+                  "name": "Place Pierre Semard",
+                  "house_number": 4,
+                  "coord": { "lon": "5.273362", "lat": "45.583982" },
+                  "label": "4 Place Pierre Semard (Bourgoin-Jallieu)"
+                }
+              },
+              "additional_informations": [],
+              "links": []
+            },
+            {
+              "departure_date_time": "20261203T202800",
+              "base_departure_date_time": "20261203T202300",
+              "arrival_date_time": "20261203T202500",
+              "base_arrival_date_time": "20261203T202000",
+              "stop_point": {
+                "id": "stop_point:SNC:VSP:FR::LMU:6de62170-cb0a-11e8-8bfa-f784c1c7c611:",
+                "name": "La Tour-du-Pin",
+                "codes": [
+                  { "type": "UIC", "value": "87723478" },
+                  {
+                    "type": "netex_monomodal_stopplace",
+                    "value": "FR::LMU:6de62170-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  {
+                    "type": "netex_quay",
+                    "value": "VSP:FR::LMU:6de62170-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  { "type": "source", "value": "FR::LMU:6de62170-cb0a-11e8-8bfa-f784c1c7c611:" }
+                ],
+                "label": "La Tour-du-Pin (La Tour-du-Pin)",
+                "coord": { "lon": "5.449582", "lat": "45.560287" },
+                "links": [],
+                "equipments": ["has_bike_accepted"],
+                "address": {
+                  "id": "5.449582;45.560287",
+                  "name": "Place de la Gare",
+                  "house_number": 2,
+                  "coord": { "lon": "5.449582", "lat": "45.560287" },
+                  "label": "2 Place de la Gare (La Tour-du-Pin)"
+                }
+              },
+              "additional_informations": [],
+              "links": []
+            },
+            {
+              "departure_date_time": "20261203T210000",
+              "base_departure_date_time": "20261203T205500",
+              "arrival_date_time": "20261203T205800",
+              "base_arrival_date_time": "20261203T205300",
+              "stop_point": {
+                "id": "stop_point:SNC:VSP:FR::LMU:64afe280-cb0a-11e8-8bfa-f784c1c7c611:",
+                "name": "Voiron",
+                "codes": [
+                  { "type": "UIC", "value": "87747287" },
+                  {
+                    "type": "netex_monomodal_stopplace",
+                    "value": "FR::LMU:64afe280-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  {
+                    "type": "netex_quay",
+                    "value": "VSP:FR::LMU:64afe280-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  { "type": "source", "value": "FR::LMU:64afe280-cb0a-11e8-8bfa-f784c1c7c611:" }
+                ],
+                "label": "Voiron (Voiron)",
+                "coord": { "lon": "5.594959", "lat": "45.364034" },
+                "links": [],
+                "equipments": ["has_bike_accepted"],
+                "address": {
+                  "id": "5.594959;45.364034",
+                  "name": "Avenue Léon et Joanny Tardy",
+                  "house_number": 0,
+                  "coord": { "lon": "5.594959", "lat": "45.364034" },
+                  "label": "Avenue Léon et Joanny Tardy (Voiron)"
+                }
+              },
+              "additional_informations": [],
+              "links": []
+            },
+            {
+              "departure_date_time": "20261203T211400",
+              "base_departure_date_time": "20261203T210900",
+              "arrival_date_time": "20261203T211400",
+              "base_arrival_date_time": "20261203T210900",
+              "stop_point": {
+                "id": "stop_point:SNC:VSP:FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:",
+                "name": "Grenoble",
+                "codes": [
+                  { "type": "UIC", "value": "87747006" },
+                  {
+                    "type": "netex_monomodal_stopplace",
+                    "value": "FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:"
+                  },
+                  {
+                    "type": "netex_quay",
+                    "value": "VSP:FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:"
+                  },
+                  { "type": "source", "value": "FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:" }
+                ],
+                "label": "Grenoble (Grenoble)",
+                "coord": { "lon": "5.714548", "lat": "45.191491" },
+                "links": [],
+                "equipments": ["has_bike_accepted"],
+                "address": {
+                  "id": "5.714548;45.191491",
+                  "name": "Place de la Gare",
+                  "house_number": 9,
+                  "coord": { "lon": "5.714548", "lat": "45.191491" },
+                  "label": "9 Place de la Gare (Grenoble)"
+                }
+              },
+              "additional_informations": [],
+              "links": []
+            }
+          ]
+        },
+        {
+          "id": "v7sktDKY4CpthAARRiGZMU_0",
+          "duration": 0,
+          "co2_emission": { "value": 0, "unit": "gEC" },
+          "departure_date_time": "20261203T211400",
+          "arrival_date_time": "20261203T211400",
+          "to": {
+            "id": "stop_area:SNC:FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:",
+            "name": "Grenoble (Grenoble)",
+            "quality": 0,
+            "embedded_type": "stop_area",
+            "stop_area": {
+              "id": "stop_area:SNC:FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:",
+              "coord": { "lat": "45.191491", "lon": "5.714548" },
+              "label": "Grenoble (Grenoble)",
+              "name": "Grenoble",
+              "administrative_regions": [
+                {
+                  "id": "admin:osm:relation:1186180",
+                  "insee": "",
+                  "name": "Secteur 1",
+                  "label": "Secteur 1 (38000)",
+                  "level": 10,
+                  "coord": { "lon": "5.704405883437744", "lat": "45.19613061861149" },
+                  "zip_code": "38000"
+                },
+                {
+                  "id": "admin:fr:38185",
+                  "insee": "38185",
+                  "name": "Grenoble",
+                  "label": "Grenoble (38000-38100)",
+                  "level": 8,
+                  "coord": { "lon": "5.7357819", "lat": "45.1875602" },
+                  "zip_code": "38000-38100"
+                },
+                {
+                  "id": "admin:osm:relation:7437",
+                  "insee": "38",
+                  "name": "Isère",
+                  "label": "Isère",
+                  "level": 6,
+                  "coord": { "lon": "5.7357819", "lat": "45.1875602" },
+                  "zip_code": ""
+                },
+                {
+                  "id": "admin:osm:relation:3792877",
+                  "insee": "84",
+                  "name": "Auvergne-Rhône-Alpes",
+                  "label": "Auvergne-Rhône-Alpes",
+                  "level": 4,
+                  "coord": { "lon": "4.8320114", "lat": "45.7578137" },
+                  "zip_code": ""
+                },
+                {
+                  "id": "admin:osm:relation:2202162",
+                  "insee": "",
+                  "name": "France",
+                  "label": "France",
+                  "level": 2,
+                  "coord": { "lon": "2.3483915", "lat": "48.8534951" },
+                  "zip_code": ""
+                }
+              ],
+              "timezone": "",
+              "commercial_modes": [
+                { "id": "commercial_mode:Coach", "name": "Autocar" },
+                { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                { "id": "commercial_mode:Train", "name": "Train" },
+                { "id": "commercial_mode:InterregionalRail", "name": "TER" },
+                { "id": "commercial_mode:HighSpeedRail", "name": "TGV" }
+              ],
+              "physical_modes": [
+                { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                { "id": "physical_mode:Coach", "name": "Autocar" },
+                { "id": "physical_mode:LongDistanceTrain", "name": "Train" }
+              ],
+              "comment": null,
+              "codes": [
+                {
+                  "type": "secondary_id",
+                  "value": "SNC:FR::LMO:8cbda370-cb0a-11e8-8bfa-f784c1c7c611:"
+                },
+                { "type": "source", "value": "FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:" },
+                { "type": "source", "value": "FR::LMO:8cbda370-cb0a-11e8-8bfa-f784c1c7c611:" }
+              ],
+              "lines": [
+                {
+                  "id": "line:SNC:FR:Line::D9F206DE-37B5-4299-A71A-5B4201D0B9F9:",
+                  "name": "Paris - Grenoble TGV",
+                  "code": "621A",
+                  "commercial_mode": { "id": "commercial_mode:Train", "name": "Train" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::160c6f7f-5efe-41f1-8c58-afaf01b93474:",
+                    "name": "Sud-Est"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::7cebc772-a375-41be-be4d-18fc57aa8d65:",
+                  "name": "Paris - Bourg-Saint-Maurice",
+                  "code": "633H",
+                  "commercial_mode": { "id": "commercial_mode:HighSpeedRail", "name": "TGV" },
+                  "physical_modes": [{ "id": "physical_mode:LongDistanceTrain", "name": "Train" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::1fbd982d-5b1c-4199-a393-57b1949af677:",
+                    "name": "OUIGO"
+                  },
+                  "color": "000000",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::05C666F4-3B26-4DB6-A4A8-F3C6D6150B76:",
+                  "name": "Grenoble - Chambery",
+                  "code": "C1",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                    { "id": "physical_mode:Coach", "name": "Autocar" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "0749FF",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::DAF77CAA-444E-43F9-A7EC-1FFEF4C462CD:",
+                  "name": "Saint-André Le Gaz - Grenoble Universités Gières",
+                  "code": "C6",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                    { "id": "physical_mode:Coach", "name": "Autocar" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "0749FF",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::BF117DF3-52D4-480E-BA33-EE64D381EB84:",
+                  "name": "Saint-Marcellin - Grenoble Universités Gières",
+                  "code": "C11",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "0749FF",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::a6442ac3-6f55-438e-92b9-bc368cfaff20:",
+                  "name": "St André-le-Gaz - Grenoble - Chambéry",
+                  "code": "C31",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "0749FF",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::17ec14e3-7470-4a7d-9739-1cc0df566193:",
+                  "name": "RE Chamonix / Grenoble",
+                  "code": "E01",
+                  "commercial_mode": { "id": "commercial_mode:Coach", "name": "Autocar" },
+                  "physical_modes": [{ "id": "physical_mode:Coach", "name": "Autocar" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "006600",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::49a38037-4ced-4c27-b83a-76b818b8265f:",
+                  "name": "RE Evian / Grenoble",
+                  "code": "E02",
+                  "commercial_mode": { "id": "commercial_mode:Coach", "name": "Autocar" },
+                  "physical_modes": [{ "id": "physical_mode:Coach", "name": "Autocar" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "006600",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::0437790b-b672-4080-bc26-d4e5f241db34:",
+                  "name": "RE Annonay / Grenoble Gare",
+                  "code": "E06",
+                  "commercial_mode": { "id": "commercial_mode:Coach", "name": "Autocar" },
+                  "physical_modes": [{ "id": "physical_mode:Coach", "name": "Autocar" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "006600",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::624ee439-887f-4bb3-9528-ba1628434edb:",
+                  "name": "RE Aubenas / Grenoble",
+                  "code": "E07",
+                  "commercial_mode": { "id": "commercial_mode:Coach", "name": "Autocar" },
+                  "physical_modes": [{ "id": "physical_mode:Coach", "name": "Autocar" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "006600",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::576ebcaf-ad0f-4599-ae3b-c9b9e15312e0:",
+                  "name": "RE Modane / Grenoble",
+                  "code": "E08",
+                  "commercial_mode": { "id": "commercial_mode:Coach", "name": "Autocar" },
+                  "physical_modes": [{ "id": "physical_mode:Coach", "name": "Autocar" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "006600",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::db59bfbb-0ca3-4f70-9dd5-5f99880e952f:",
+                  "name": "RE Bourg-St-Maurice / Grenoble",
+                  "code": "E09",
+                  "commercial_mode": { "id": "commercial_mode:Coach", "name": "Autocar" },
+                  "physical_modes": [{ "id": "physical_mode:Coach", "name": "Autocar" }],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "006600",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::D02BC35E-F58E-45E7-968F-42B8AB630E6E:",
+                  "name": "Lyon Part Dieu - Grenoble",
+                  "code": "K6",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                    { "id": "physical_mode:Coach", "name": "Autocar" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "BF005F",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::B231BDC9-525A-4096-882F-6EFB9C25B27A:",
+                  "name": "Valence - Genève Cornavin",
+                  "code": "K11",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "BF005F",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::F28D551A-A369-44D2-A99B-0E546CDBEC87:",
+                  "name": "Valence - Annecy",
+                  "code": "K21",
+                  "commercial_mode": { "id": "commercial_mode:InterregionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                    { "id": "physical_mode:Coach", "name": "Autocar" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "BF005F",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::BD427EAB-2FA4-46A5-84D0-6ADB50D00346:",
+                  "name": "Grenoble - Gap",
+                  "code": "P24",
+                  "commercial_mode": { "id": "commercial_mode:InterregionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                    { "id": "physical_mode:Coach", "name": "Autocar" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "006600",
+                  "text_color": "FFFFFF"
+                },
+                {
+                  "id": "line:SNC:FR:Line::990301c3-14d2-4ac3-b839-9f452ebd7f65:",
+                  "name": "Grenoble - Clelles - Veynes",
+                  "code": "P25",
+                  "commercial_mode": { "id": "commercial_mode:RegionalRail", "name": "TER" },
+                  "physical_modes": [
+                    { "id": "physical_mode:LocalTrain", "name": "Train Transilien" },
+                    { "id": "physical_mode:Coach", "name": "Autocar" }
+                  ],
+                  "network": {
+                    "id": "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:",
+                    "name": "TER Auvergne - Rhône-Alpes"
+                  },
+                  "color": "006600",
+                  "text_color": "FFFFFF"
+                }
+              ]
+            }
+          },
+          "from": {
+            "id": "stop_point:SNC:VSP:FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:",
+            "name": "Grenoble (Grenoble)",
+            "quality": 0,
+            "stop_point": {
+              "id": "stop_point:SNC:VSP:FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:",
+              "name": "Grenoble",
+              "codes": [
+                { "type": "UIC", "value": "87747006" },
+                {
+                  "type": "netex_monomodal_stopplace",
+                  "value": "FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:"
+                },
+                {
+                  "type": "netex_quay",
+                  "value": "VSP:FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:"
+                },
+                { "type": "source", "value": "FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:" }
+              ],
+              "label": "Grenoble (Grenoble)",
+              "coord": { "lon": "5.714548", "lat": "45.191491" },
+              "links": [],
+              "administrative_regions": [
+                {
+                  "id": "admin:fr:38185",
+                  "name": "Grenoble",
+                  "level": 8,
+                  "zip_code": "38000;38100",
+                  "label": "Grenoble (38000-38100)",
+                  "insee": "38185",
+                  "coord": { "lon": "5.735781", "lat": "45.18756" }
+                },
+                {
+                  "id": "admin:osm:relation:1186180",
+                  "name": "Secteur 1",
+                  "level": 10,
+                  "zip_code": "38000",
+                  "label": "Secteur 1 (38000)",
+                  "insee": "",
+                  "coord": { "lon": "5.704405", "lat": "45.19613" }
+                }
+              ],
+              "stop_area": {
+                "id": "stop_area:SNC:FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:",
+                "name": "Grenoble",
+                "codes": [
+                  {
+                    "type": "secondary_id",
+                    "value": "SNC:FR::LMO:8cbda370-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  { "type": "source", "value": "FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:" },
+                  { "type": "source", "value": "FR::LMO:8cbda370-cb0a-11e8-8bfa-f784c1c7c611:" }
+                ],
+                "timezone": "Europe/Paris",
+                "label": "Grenoble (Grenoble)",
+                "coord": { "lon": "5.714548", "lat": "45.191491" },
+                "links": []
+              },
+              "equipments": ["has_bike_accepted"],
+              "address": {
+                "id": "5.714548;45.191491",
+                "name": "Place de la Gare",
+                "house_number": 9,
+                "coord": { "lon": "5.714548", "lat": "45.191491" },
+                "label": "9 Place de la Gare (Grenoble)"
+              }
+            },
+            "embedded_type": "stop_point"
+          },
+          "geojson": {
+            "type": "LineString",
+            "coordinates": [
+              [5.714548, 45.191491],
+              [5.714548, 45.191491]
+            ],
+            "properties": [{ "length": 0 }]
+          },
+          "mode": "walking",
+          "type": "crow_fly",
+          "links": []
+        }
+      ],
+      "links": [
+        {
+          "href": "https://api.sncf.com/v1/coverage/sncf/journeys?disable_geojson=true&from=stop_area:SNC:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:&to=stop_area:SNC:FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:&count=3&data_freshness=realtime&first_section_mode%5B%5D=walking&last_section_mode%5B%5D=walking&min_nb_transfers=0&direct_path=none&min_nb_journeys=5&is_journey_schedules=True&allowed_id%5B%5D=stop_point:SNC:VSP:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:&allowed_id%5B%5D=stop_point:SNC:VSP:FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:&datetime=20261203T195000&_pt_planner=kraken",
+          "templated": false,
+          "rel": "same_journey_schedules",
+          "type": "journeys"
+        },
+        {
+          "href": "https://api.sncf.com/v1/coverage/sncf/journeys?disable_geojson=true&from=stop_area:SNC:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:&to=stop_area:SNC:FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:&count=1&data_freshness=realtime&first_section_mode%5B%5D=walking&last_section_mode%5B%5D=walking&min_nb_transfers=0&direct_path=none&min_nb_journeys=1&is_journey_schedules=True&allowed_id%5B%5D=stop_point:SNC:VSP:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:&allowed_id%5B%5D=stop_point:SNC:VSP:FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:&datetime=20261203T195000",
+          "templated": false,
+          "rel": "this_journey",
+          "type": "journeys"
+        }
+      ]
+    }
+  ],
+  "disruptions": [
+    {
+      "id": "077e053b-351b-4ff2-8c30-64d6429510a9",
+      "disruption_id": "077e053b-351b-4ff2-8c30-64d6429510a9",
+      "impact_id": "077e053b-351b-4ff2-8c30-64d6429510a9",
+      "application_periods": [{ "begin": "20261203T194500", "end": "20261203T211400" }],
+      "status": "future",
+      "updated_at": "20261203T192912",
+      "cause": "",
+      "severity": {
+        "name": "trip delayed",
+        "effect": "SIGNIFICANT_DELAYS",
+        "color": "#000000",
+        "priority": 42
+      },
+      "impacted_objects": [
+        {
+          "pt_object": {
+            "id": "SNC:FR:ServiceJourney::SN17639FERRE_13539648",
+            "name": "SNC:FR:ServiceJourney::SN17639FERRE_13539648",
+            "quality": 0,
+            "trip": { "id": "SNC:FR:ServiceJourney::SN17639FERRE_13539648", "name": "17639" },
+            "embedded_type": "trip"
+          },
+          "impacted_stops": [
+            {
+              "stop_point": {
+                "id": "stop_point:SNC:VSP:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:",
+                "name": "Lyon Part Dieu",
+                "codes": [
+                  { "type": "UIC", "value": "87723197" },
+                  {
+                    "type": "netex_monomodal_stopplace",
+                    "value": "FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  {
+                    "type": "netex_quay",
+                    "value": "VSP:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  { "type": "source", "value": "FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:" }
+                ],
+                "label": "Lyon Part Dieu (Lyon)",
+                "coord": { "lon": "4.859409", "lat": "45.760596" },
+                "links": [],
+                "equipments": ["has_bike_accepted"],
+                "address": {
+                  "id": "4.859409;45.760596",
+                  "name": "Place Charles Beraudier",
+                  "house_number": 9,
+                  "coord": { "lon": "4.859409", "lat": "45.760596" },
+                  "label": "9 Place Charles Beraudier (Lyon)"
+                }
+              },
+              "base_arrival_time": "194500",
+              "base_departure_time": "194500",
+              "amended_arrival_time": "195000",
+              "amended_departure_time": "195000",
+              "cause": "",
+              "stop_time_effect": "delayed",
+              "departure_status": "delayed",
+              "arrival_status": "delayed",
+              "is_detour": false
+            },
+            {
+              "stop_point": {
+                "id": "stop_point:SNC:VSP:FR::LMU:8d9565d0-cb0a-11e8-8bfa-f784c1c7c611:",
+                "name": "La Verpillière",
+                "codes": [
+                  { "type": "UIC", "value": "87723395" },
+                  {
+                    "type": "netex_monomodal_stopplace",
+                    "value": "FR::LMU:8d9565d0-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  {
+                    "type": "netex_quay",
+                    "value": "VSP:FR::LMU:8d9565d0-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  { "type": "source", "value": "FR::LMU:8d9565d0-cb0a-11e8-8bfa-f784c1c7c611:" }
+                ],
+                "label": "La Verpillière (La Verpillière)",
+                "coord": { "lon": "5.150785", "lat": "45.627619" },
+                "links": [],
+                "equipments": ["has_bike_accepted"],
+                "address": {
+                  "id": "5.150785;45.627619",
+                  "name": "Avenue de la Gare",
+                  "house_number": 615,
+                  "coord": { "lon": "5.150785", "lat": "45.627619" },
+                  "label": "615 Avenue de la Gare (La Verpillière)"
+                }
+              },
+              "base_arrival_time": "200200",
+              "base_departure_time": "200300",
+              "amended_arrival_time": "200700",
+              "amended_departure_time": "200800",
+              "cause": "",
+              "stop_time_effect": "delayed",
+              "departure_status": "delayed",
+              "arrival_status": "delayed",
+              "is_detour": false
+            },
+            {
+              "stop_point": {
+                "id": "stop_point:SNC:VSP:FR::LMU:6dfeb280-cb0a-11e8-8bfa-f784c1c7c611:",
+                "name": "Bourgoin-Jallieu",
+                "codes": [
+                  { "type": "UIC", "value": "87723429" },
+                  {
+                    "type": "netex_monomodal_stopplace",
+                    "value": "FR::LMU:6dfeb280-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  {
+                    "type": "netex_quay",
+                    "value": "VSP:FR::LMU:6dfeb280-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  { "type": "source", "value": "FR::LMU:6dfeb280-cb0a-11e8-8bfa-f784c1c7c611:" }
+                ],
+                "label": "Bourgoin-Jallieu (Bourgoin-Jallieu)",
+                "coord": { "lon": "5.273362", "lat": "45.583982" },
+                "links": [],
+                "equipments": ["has_bike_accepted"],
+                "address": {
+                  "id": "5.273362;45.583982",
+                  "name": "Place Pierre Semard",
+                  "house_number": 4,
+                  "coord": { "lon": "5.273362", "lat": "45.583982" },
+                  "label": "4 Place Pierre Semard (Bourgoin-Jallieu)"
+                }
+              },
+              "base_arrival_time": "200900",
+              "base_departure_time": "201100",
+              "amended_arrival_time": "201400",
+              "amended_departure_time": "201600",
+              "cause": "",
+              "stop_time_effect": "delayed",
+              "departure_status": "delayed",
+              "arrival_status": "delayed",
+              "is_detour": false
+            },
+            {
+              "stop_point": {
+                "id": "stop_point:SNC:VSP:FR::LMU:6de62170-cb0a-11e8-8bfa-f784c1c7c611:",
+                "name": "La Tour-du-Pin",
+                "codes": [
+                  { "type": "UIC", "value": "87723478" },
+                  {
+                    "type": "netex_monomodal_stopplace",
+                    "value": "FR::LMU:6de62170-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  {
+                    "type": "netex_quay",
+                    "value": "VSP:FR::LMU:6de62170-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  { "type": "source", "value": "FR::LMU:6de62170-cb0a-11e8-8bfa-f784c1c7c611:" }
+                ],
+                "label": "La Tour-du-Pin (La Tour-du-Pin)",
+                "coord": { "lon": "5.449582", "lat": "45.560287" },
+                "links": [],
+                "equipments": ["has_bike_accepted"],
+                "address": {
+                  "id": "5.449582;45.560287",
+                  "name": "Place de la Gare",
+                  "house_number": 2,
+                  "coord": { "lon": "5.449582", "lat": "45.560287" },
+                  "label": "2 Place de la Gare (La Tour-du-Pin)"
+                }
+              },
+              "base_arrival_time": "202000",
+              "base_departure_time": "202300",
+              "amended_arrival_time": "202500",
+              "amended_departure_time": "202800",
+              "cause": "",
+              "stop_time_effect": "delayed",
+              "departure_status": "delayed",
+              "arrival_status": "delayed",
+              "is_detour": false
+            },
+            {
+              "stop_point": {
+                "id": "stop_point:SNC:VSP:FR::LMU:64afe280-cb0a-11e8-8bfa-f784c1c7c611:",
+                "name": "Voiron",
+                "codes": [
+                  { "type": "UIC", "value": "87747287" },
+                  {
+                    "type": "netex_monomodal_stopplace",
+                    "value": "FR::LMU:64afe280-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  {
+                    "type": "netex_quay",
+                    "value": "VSP:FR::LMU:64afe280-cb0a-11e8-8bfa-f784c1c7c611:"
+                  },
+                  { "type": "source", "value": "FR::LMU:64afe280-cb0a-11e8-8bfa-f784c1c7c611:" }
+                ],
+                "label": "Voiron (Voiron)",
+                "coord": { "lon": "5.594959", "lat": "45.364034" },
+                "links": [],
+                "equipments": ["has_bike_accepted"],
+                "address": {
+                  "id": "5.594959;45.364034",
+                  "name": "Avenue Léon et Joanny Tardy",
+                  "house_number": 0,
+                  "coord": { "lon": "5.594959", "lat": "45.364034" },
+                  "label": "Avenue Léon et Joanny Tardy (Voiron)"
+                }
+              },
+              "base_arrival_time": "205300",
+              "base_departure_time": "205500",
+              "amended_arrival_time": "205800",
+              "amended_departure_time": "210000",
+              "cause": "",
+              "stop_time_effect": "delayed",
+              "departure_status": "delayed",
+              "arrival_status": "delayed",
+              "is_detour": false
+            },
+            {
+              "stop_point": {
+                "id": "stop_point:SNC:VSP:FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:",
+                "name": "Grenoble",
+                "codes": [
+                  { "type": "UIC", "value": "87747006" },
+                  {
+                    "type": "netex_monomodal_stopplace",
+                    "value": "FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:"
+                  },
+                  {
+                    "type": "netex_quay",
+                    "value": "VSP:FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:"
+                  },
+                  { "type": "source", "value": "FR::LMO:6ce82120-5c1a-11ec-b0c0-b5d8f52b4a40:" }
+                ],
+                "label": "Grenoble (Grenoble)",
+                "coord": { "lon": "5.714548", "lat": "45.191491" },
+                "links": [],
+                "equipments": ["has_bike_accepted"],
+                "address": {
+                  "id": "5.714548;45.191491",
+                  "name": "Place de la Gare",
+                  "house_number": 9,
+                  "coord": { "lon": "5.714548", "lat": "45.191491" },
+                  "label": "9 Place de la Gare (Grenoble)"
+                }
+              },
+              "base_arrival_time": "210900",
+              "base_departure_time": "210900",
+              "amended_arrival_time": "211400",
+              "amended_departure_time": "211400",
+              "cause": "",
+              "stop_time_effect": "delayed",
+              "departure_status": "delayed",
+              "arrival_status": "delayed",
+              "is_detour": false
+            }
+          ]
+        }
+      ],
+      "uri": "077e053b-351b-4ff2-8c30-64d6429510a9",
+      "disruption_uri": "077e053b-351b-4ff2-8c30-64d6429510a9",
+      "contributor": "realtime.sncf.siri-et-xml-piv",
+      "reference": ""
+    }
+  ]
+}

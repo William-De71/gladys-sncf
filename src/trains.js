@@ -42,6 +42,8 @@ const EFFECTS = {
 const DEPARTURES_COUNT = 100;
 const CONCLUSIVE_SPAN_MS = 3 * 3600 * 1000;
 const SERVICE_DATE_REGEX = /:(\d{4}-\d{2}-\d{2}):/;
+// The networks of the TGV, named after their axis since 24 November 2026.
+const TGV_NETWORKS = /^(atlantique|nord|est|sud-est)$/i;
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'" };
 
 /**
@@ -86,13 +88,41 @@ function cleanDirection(value) {
 }
 
 /**
+ * @description The number of a train. `headsign` held it until 24 November
+ * 2026; it is the destination since.
+ * @param {object} info - The `display_informations`.
+ * @returns {string} The number, '' when none.
+ */
+function numberOf(info) {
+  return String(info?.trip_short_name || info?.headsign || '').trim();
+}
+
+/**
  * @description The commercial name of a train: TER, TGV INOUI, OUIGO, BreizhGo…
  * @param {object} info - The `display_informations`.
  * @returns {string} The mode.
  */
 function modeOf(info) {
   const mode = String(info?.commercial_mode || info?.network || info?.physical_mode || '').trim();
-  return /^region/i.test(mode) ? 'TER' : mode;
+  const network = String(info?.network || '').trim();
+  if (/^region/i.test(mode)) {
+    return 'TER';
+  }
+  // Since 24 November 2026 most long-distance trains are plain "Train"s (or
+  // "TGV" for some OUIGO): the network tells the brand, or the TGV axis.
+  if (/^(train|tgv|autocar)$/i.test(mode)) {
+    const brand = /ouigo|eurostar|lyria/i.exec(network);
+    if (brand) {
+      return { ouigo: 'OUIGO', eurostar: 'Eurostar', lyria: 'Lyria' }[brand[0].toLowerCase()];
+    }
+    if (/^lignes d.am[ée]nagement du territoire$/i.test(network)) {
+      return 'Intercités';
+    }
+    if (/^train$/i.test(mode) && (TGV_NETWORKS.test(network) || /\btgv\b/i.test(info?.name))) {
+      return 'TGV';
+    }
+  }
+  return mode;
 }
 
 /**
@@ -142,24 +172,55 @@ function targetsTrain(disruption, number, baseDeparture) {
     }
     const id = String(pt.id ?? '');
     const name = String(pt.name ?? '');
-    if (name !== number && !id.includes(`:${number}:`) && !name.includes(`:${number}:`)) {
+    if (
+      name !== number &&
+      pt.trip?.name !== number &&
+      !id.includes(`:${number}:`) &&
+      !name.includes(`:${number}:`)
+    ) {
       return false;
     }
+    const date = parisDate(baseDeparture);
     const day = SERVICE_DATE_REGEX.exec(id) ?? SERVICE_DATE_REGEX.exec(name);
-    return !day || day[1] === parisDate(baseDeparture);
+    if (day) {
+      return day[1] === date;
+    }
+    // The ids hold no date since 24 November 2026: the periods do.
+    const periods = disruption?.application_periods ?? [];
+    return (
+      periods.length === 0 ||
+      periods.some((period) => {
+        const begin = parseNavitiaDate(period?.begin);
+        const end = parseNavitiaDate(period?.end);
+        return (
+          (begin === null || parisDate(begin) <= date) && (end === null || date <= parisDate(end))
+        );
+      })
+    );
   });
 }
 
 /**
  * @description Whether a stop point belongs to a station: by the stop area
- * the API attaches to it, else by the UIC code of its id (the ids before
- * 24 November 2026).
+ * the API attaches to it, else by its codes (a disruption gives no stop
+ * area), else by the UIC code of its id (the ids before 24 November 2026).
  * @param {object} point - The stop point.
  * @param {{ id: string, uic: string }} station - The station.
  * @returns {boolean} True when it does.
  */
 function atStation(point, station) {
   if (station.id && point?.stop_area?.id === station.id) {
+    return true;
+  }
+  const codes = Array.isArray(point?.codes) ? point.codes : [];
+  if (
+    codes.some(
+      ({ type, value } = {}) =>
+        (station.uic && /^uic/i.test(type) && String(value) === station.uic) ||
+        // "FR::LMU:<uuid>:", the end of the id of the stop area.
+        (station.id && type === 'netex_monomodal_stopplace' && station.id.endsWith(`:${value}`)),
+    )
+  ) {
     return true;
   }
   return Boolean(station.uic) && uicOf(point?.id) === station.uic;
@@ -248,7 +309,7 @@ function parseJourneys(answer, { from = '', to = '', fromUic = '', toUic = '' } 
     }
     const baseDeparture = parseNavitiaDate(section.base_departure_date_time) ?? departure;
     const baseArrival = parseNavitiaDate(section.base_arrival_date_time) ?? arrival;
-    const number = String(info.headsign || info.trip_short_name || info.name || '').trim();
+    const number = numberOf(info) || String(info.name || '').trim();
     const linked = linkedDisruptions(info, byId, disruptions, number, baseDeparture);
     const effects = linked.map((disruption) => disruption?.severity?.effect).filter(Boolean);
     const cancelled =
@@ -347,7 +408,7 @@ function confirmSuspected(trains, board, pageSize = DEPARTURES_COUNT) {
       const info = departure?.display_informations ?? {};
       const times = departure?.stop_date_time ?? {};
       return (
-        [info.headsign, info.trip_short_name].includes(train.number) &&
+        numberOf(info) === train.number &&
         parseNavitiaDate(times.base_departure_date_time) === train.baseDeparture
       );
     });
@@ -401,7 +462,7 @@ function parseDepartures(answer) {
       continue;
     }
     const departure = parseNavitiaDate(times.departure_date_time) ?? baseDeparture;
-    const number = String(info.headsign || info.trip_short_name || '').trim();
+    const number = numberOf(info);
     const linked = linkedDisruptions(info, byId, [], number, baseDeparture);
     list.push({
       id: `${number}@${baseDeparture}`,

@@ -38,6 +38,54 @@ test('reads a real delayed journey: the train is the public transport section', 
   assert.equal(train.baseDeparture, Date.parse('2023-05-20T17:14:00Z'));
 });
 
+test('reads a real journey of the format of 24 November 2026', () => {
+  const answer = capture('journey-netex.json');
+  const [train] = parseJourneys(answer);
+  // `headsign` is the destination, the number is in `trip_short_name`.
+  assert.equal(train.number, '17639');
+  assert.equal(train.mode, 'TER');
+  assert.equal(train.direction, 'Grenoble');
+  assert.equal(train.delay, 5);
+  assert.equal(train.effect, 'SIGNIFICANT_DELAYS');
+
+  // The disruption is tied to the train by its trip and its day, without a link.
+  const info = answer.journeys[0].sections.find((s) => s.type === 'public_transport');
+  info.display_informations.links = [];
+  assert.equal(parseJourneys(answer)[0].effect, 'SIGNIFICANT_DELAYS');
+  const [period] = answer.disruptions[0].application_periods;
+  Object.assign(period, { begin: '20261204T194500', end: '20261204T211400' });
+  assert.equal(parseJourneys(answer)[0].effect, answer.journeys[0].status);
+
+  // A deleted stop: the stop point has codes, and no stop area.
+  Object.assign(period, { begin: '20261203T194500', end: '20261203T211400' });
+  const stop = answer.disruptions[0].impacted_objects[0].impacted_stops[0];
+  stop.departure_status = 'deleted';
+  const from = 'stop_area:SNC:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:';
+  assert.equal(parseJourneys(answer, { from })[0].cancelled, true);
+  assert.equal(parseJourneys(answer, { fromUic: '87723197' })[0].cancelled, true);
+  assert.equal(parseJourneys(answer, { from: 'stop_area:SNC:FR::LMU:1:' })[0].cancelled, false);
+});
+
+test('names the long-distance trains the API calls "Train"', () => {
+  const modeOf = (info) => {
+    const journey = rawJourney({ baseDeparture: NOW });
+    const section = journey.sections.find((s) => s.type === 'public_transport');
+    Object.assign(section.display_informations, info);
+    return parseJourneys(journeysAnswer([journey]))[0].mode;
+  };
+  assert.equal(modeOf({ commercial_mode: 'Train', network: 'Sud-Est' }), 'TGV');
+  assert.equal(modeOf({ commercial_mode: 'Train', network: 'OUIGO' }), 'OUIGO');
+  assert.equal(modeOf({ commercial_mode: 'TGV', network: 'OUIGO' }), 'OUIGO');
+  assert.equal(modeOf({ commercial_mode: 'TGV', network: 'Atlantique' }), 'TGV');
+  assert.equal(modeOf({ commercial_mode: 'Train', network: 'Eurostar' }), 'Eurostar');
+  assert.equal(modeOf({ commercial_mode: 'Intercités', network: 'Est' }), 'Intercités');
+  assert.equal(
+    modeOf({ commercial_mode: 'Autocar', network: "Lignes d'aménagement du territoire" }),
+    'Intercités',
+  );
+  assert.equal(modeOf({ commercial_mode: 'Train', network: 'Autre' }), 'Train');
+});
+
 test('leaves out the journeys with a change', () => {
   const journey = rawJourney({ baseDeparture: NOW });
   journey.sections.splice(2, 0, { ...journey.sections[1] });

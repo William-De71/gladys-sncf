@@ -28,7 +28,7 @@ node .github/scripts/release.mjs plan     # the version the next release would g
 
 ```
 index.js                SDK wiring only: handlers registered before connect()
-src/sncf-api.js         SNCF API client (Navitia: journeys, departures, places)
+src/sncf-api.js         SNCF API client (Navitia: journeys, departures, stations)
 src/stations.js         station names, UIC codes and ids -> stop areas
 src/schedule.js         when a trip is read, and which trains are followed
 src/watcher.js          one timer chain per trip -> snapshots

@@ -127,7 +127,7 @@ sequenceDiagram
   participant S as API de SNCF
   U->>G: Configuración (clave, trayectos) y guardar
   G->>I: configuración actualizada
-  I->>S: places / stop_areas (estaciones, una vez)
+  I->>S: pt_objects / stop_areas (estaciones, una vez)
   I->>G: publishDiscoveredDevices
   U->>G: pestaña Descubrir: añadir el dispositivo
   G->>I: dispositivo creado
@@ -171,8 +171,10 @@ Clave interna (fuera del esquema): `last_language`. Acciones del manifiesto: `te
 
 ## Funcionamiento
 
-**Estaciones.** Un nombre se busca una vez (`places?type[]=stop_area`, primer resultado) y se guarda en
-`/data/stations.json`; un código UIC o un identificador se comprueba con `stop_areas/<id>`. Zonas de parada, nunca
+**Estaciones.** Un nombre se busca una vez (`pt_objects?type[]=stop_area`, primer resultado; `places` rechaza claves válidas
+desde el 24 de noviembre de 2026) y se guarda en `/data/stations.json`. Un código UIC, o un identificador antiguo
+`stop_area:SNCF:<código>`, se busca en los andenes (`stop_points?filter=stop_point.has_code(UIC,<código>)`), un
+identificador se comprueba con `stop_areas/<id>`. Zonas de parada, nunca
 puntos de parada: un punto de parada es un andén para un tipo de tren y no ve los demás.
 
 **Trenes.** `journeys` entre las dos zonas de parada con `max_nb_transfers=0` y `direct_path=none`; el tren es la

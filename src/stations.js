@@ -13,13 +13,16 @@
 //
 // The SNCF renumbered its stations on 24 November 2026 (NeTEx / SIRI): a
 // remembered id the API no longer knows is forgotten (`forget`) and what the
-// user typed is resolved again. A UIC code is looked up on the codes of the
-// stations, the new ids no longer holding it.
+// user typed is resolved again. The new ids ("stop_area:SNC:FR::LMU:<uuid>:")
+// hold no UIC code: an old id typed is looked up by the code it holds, and
+// the code of a station found by name is read from its stop points (the
+// external id of the devices is built on it).
 // -----------------------------------------------------------------------------
 
 import { isStopAreaId } from './sncf-api.js';
 
 const UIC_REGEX = /^(?:00)?(\d{8})$/;
+const LEGACY_ID_REGEX = /^stop_area:SNCF:(\d{8})$/;
 const MAX_CACHE_ENTRIES = 50;
 
 /**
@@ -70,7 +73,7 @@ function createStations({ sncf, store = null }) {
       if (cache[key]?.id) {
         return { uic: '', ...cache[key] };
       }
-      const uic = UIC_REGEX.exec(text.replace(/\s/g, ''));
+      const uic = UIC_REGEX.exec(text.replace(/\s/g, '')) ?? LEGACY_ID_REGEX.exec(text);
       let station;
       if (uic) {
         station = await sncf.getStationByUic(uic[1]);
@@ -80,6 +83,7 @@ function createStations({ sncf, store = null }) {
         [station = null] = await sncf.searchStations(text, 1);
       }
       if (station) {
+        station = { ...station, uic: station.uic || (await sncf.getUic(station.id)) };
         remember(key, station);
         return { id: station.id, name: station.name, uic: station.uic || '' };
       }

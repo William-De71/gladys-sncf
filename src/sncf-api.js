@@ -25,12 +25,16 @@ const REQUEST_TIMEOUT_MS = 15000;
 const RETRY_DELAY_MS = 2000;
 const DEFAULT_RETRY_AFTER_S = 3600;
 // Any id the API gives: since the move of the SNCF to NeTEx / SIRI (24
-// November 2026) the ids are no longer "stop_area:SNCF:<UIC code>" and their
-// new shape is not documented ("::" separators are common in NeTEx).
+// November 2026) the ids are "stop_area:SNC:FR::LMU:<uuid>:" (or
+// "stop_area:IDFM:<n>" in the Paris region), no longer
+// "stop_area:SNCF:<UIC code>".
 const STOP_AREA_REGEX = /^stop_area:[^\s/?#]{1,200}$/;
 const UIC_REGEX = /^(?:00)?(\d{8})$/;
-// The type of the UIC code in the `codes` of a stop area, tried in order.
-const UIC_CODE_TYPES = ['uic', 'UIC8'];
+// Since 24 November 2026 the coverage also carries the urban transit of the
+// Paris region. Never a train of a trip:
+const URBAN_MODES = ['physical_mode:Metro', 'physical_mode:Tramway', 'physical_mode:Bus'];
+// …and what would flood the departures board of a Paris station (RER).
+const RAPID_TRANSIT = 'physical_mode:RapidTransit';
 // Navitia error ids of a station the API no longer knows.
 const UNKNOWN_STATION_IDS = new Set([
   'unknown_object',
@@ -104,7 +108,7 @@ function isStopAreaId(value) {
  * @param {object} area - The stop area (`id`, `codes`).
  * @returns {string} The 8-digit code, '' when none.
  * @example
- * uicOfStopArea({ id: 'stop_area:SNCF:FR::StopPlace:1', codes: [{ type: 'uic', value: '87471003' }] });
+ * uicOfStopArea({ id: 'stop_area:SNC:FR::LMU:1:', codes: [{ type: 'uic', value: '87471003' }] });
  * // -> '87471003'
  */
 function uicOfStopArea(area) {
@@ -242,18 +246,37 @@ function createSncfClient({
     }
   }
 
-  const client = {
+  /**
+   * @description Read stop points, none when the API knows no match.
+   * @param {string} path - The path.
+   * @param {object} params - The query parameters.
+   * @returns {Promise<object[]>} The stop points.
+   */
+  async function stopPoints(path, params) {
+    try {
+      const answer = await get(path, params);
+      return Array.isArray(answer.stop_points) ? answer.stop_points : [];
+    } catch (err) {
+      if (err.status === 404 || err.status === 400) {
+        return [];
+      }
+      throw err;
+    }
+  }
+
+  return {
     get,
 
     /**
-     * @description Search stations by name.
+     * @description Search stations by name. /pt_objects and not /places, which
+     * refuses valid keys (401) since 24 November 2026.
      * @param {string} query - The text typed.
      * @param {number} [count] - How many results.
      * @returns {Promise<Array<{ id: string, name: string, label: string }>>} The stations.
      */
     async searchStations(query, count = 8) {
-      const answer = await get('places', { q: query, 'type[]': 'stop_area', count, depth: 1 });
-      return (Array.isArray(answer.places) ? answer.places : [])
+      const answer = await get('pt_objects', { q: query, 'type[]': 'stop_area', count, depth: 1 });
+      return (Array.isArray(answer.pt_objects) ? answer.pt_objects : [])
         .filter((place) => place?.embedded_type === 'stop_area' && isStopAreaId(place.id))
         .map((place) => ({
           id: place.id,
@@ -292,44 +315,43 @@ function createSncfClient({
     },
 
     /**
-     * @description Read a station by its UIC code: the old id first
-     * ("stop_area:SNCF:<code>"), then a search on the codes of the stop areas
-     * (the ids carry no UIC code any more since November 2026).
+     * @description Find a station by its UIC code, held by its stop points
+     * (neither the ids nor the stop areas hold it since November 2026).
      * @param {string} uic - The 8-digit UIC code.
      * @returns {Promise<{ id: string, name: string, label: string, uic: string }|null>} The station.
      */
     async getStationByUic(uic) {
-      const legacy = await client.getStation(`stop_area:SNCF:${uic}`);
-      if (legacy) {
-        return legacy;
-      }
-      for (const type of UIC_CODE_TYPES) {
-        let answer;
-        try {
-          answer = await get('stop_areas', {
-            filter: `stop_area.has_code(${type}, ${uic})`,
-            count: 1,
-            depth: 1,
-          });
-        } catch (err) {
-          if (err.status === 404 || err.status === 400) {
-            continue;
-          }
-          throw err;
-        }
-        const area = (Array.isArray(answer.stop_areas) ? answer.stop_areas : []).find((item) =>
-          isStopAreaId(item?.id),
-        );
-        if (area) {
-          return {
+      const points = await stopPoints('stop_points', {
+        filter: `stop_point.has_code(UIC,${uic})`,
+        depth: 1,
+      });
+      const area = points.map((point) => point?.stop_area).find((item) => isStopAreaId(item?.id));
+      return area
+        ? {
             id: area.id,
             name: String(area.name || area.id),
             label: String(area.label || ''),
             uic,
-          };
-        }
-      }
-      return null;
+          }
+        : null;
+    },
+
+    /**
+     * @description The UIC code of a station, read from its stop points.
+     * @param {string} id - The stop area id.
+     * @returns {Promise<string>} The code (the lowest of several), '' when none.
+     */
+    async getUic(id) {
+      const points = await stopPoints(`stop_areas/${encodeURIComponent(id)}/stop_points`, {
+        count: 100,
+        depth: 1,
+      });
+      return (
+        points
+          .map((point) => uicOfStopArea(point))
+          .filter(Boolean)
+          .sort()[0] ?? ''
+      );
     },
 
     /**
@@ -351,6 +373,7 @@ function createSncfClient({
           datetime_represents: 'departure',
           data_freshness: freshness,
           count,
+          'forbidden_uris[]': URBAN_MODES,
           min_nb_journeys: count,
           max_nb_transfers: 0,
           direct_path: 'none',
@@ -372,14 +395,23 @@ function createSncfClient({
      * @param {number} options.count - How many departures.
      * @param {number} [options.duration] - The window, in seconds.
      * @param {'realtime'|'base_schedule'} [options.freshness] - The data.
+     * @param {boolean} [options.rapidTransit] - With the RER.
      * @returns {Promise<object>} The answer (`departures: []` when none).
      */
-    async departures({ stopArea, fromDatetime, count, duration = 21600, freshness = 'realtime' }) {
+    async departures({
+      stopArea,
+      fromDatetime,
+      count,
+      duration = 21600,
+      freshness = 'realtime',
+      rapidTransit = true,
+    }) {
       try {
         return await get(`stop_areas/${encodeURIComponent(stopArea)}/departures`, {
           from_datetime: fromDatetime,
           duration,
           count,
+          'forbidden_uris[]': rapidTransit ? URBAN_MODES : [...URBAN_MODES, RAPID_TRANSIT],
           data_freshness: freshness,
           depth: 1,
         });
@@ -391,7 +423,6 @@ function createSncfClient({
       }
     },
   };
-  return client;
 }
 
 export {

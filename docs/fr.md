@@ -14,6 +14,8 @@ Les données viennent de l'**API officielle de la SNCF** : temps réel pour les 
 2. Renseignez prénom, nom et email, acceptez les conditions d'utilisation.
 3. La clé (un identifiant de 36 caractères, du type `0f1e2d3c-4b5a-…`) arrive par email.
 
+Si la page ne s'ouvre pas (elle est en panne depuis fin octobre 2026), écrivez à l'équipe de l'API SNCF, [contact.api@sncf.fr](mailto:contact.api@sncf.fr).
+
 La clé gratuite autorise **5 000 requêtes par jour**. L'intégration les compte elle-même et ralentit avant la limite : au-delà, la SNCF bloque la clé pendant des heures.
 
 ### 2. Renseigner l'intégration
@@ -33,7 +35,7 @@ Pour une gare, vous pouvez saisir :
 
 - son **nom** : « Rennes », « Lyon Part Dieu », « Paris Montparnasse » — le premier résultat de la recherche SNCF est retenu ;
 - son **code UIC** : « 87471003 » ;
-- son **identifiant** : « stop_area:SNCF:87471003 ».
+- son **identifiant** : « stop_area:SNC:FR::LMU:7bdfb4d0-cb0a-11e8-8bfa-f784c1c7c611: ».
 
 Si le nom ne donne pas la bonne gare, utilisez le bouton **Chercher une gare** : il affiche les gares correspondantes avec leur identifiant, à copier dans le champ du trajet.
 

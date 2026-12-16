@@ -14,6 +14,8 @@ Die Daten stammen aus der **offiziellen SNCF-API**: Echtzeit für TGV INOUI, OUI
 2. Gib Vorname, Nachname und E-Mail-Adresse ein und akzeptiere die Nutzungsbedingungen.
 3. Der Schlüssel (eine 36-stellige Kennung wie `0f1e2d3c-4b5a-…`) kommt per E-Mail.
 
+Wenn sich die Seite nicht öffnet (sie ist seit Ende Oktober 2026 gestört), schreibe an das SNCF-API-Team, [contact.api@sncf.fr](mailto:contact.api@sncf.fr).
+
 Der kostenlose Schlüssel erlaubt **5 000 Anfragen pro Tag**. Die Integration zählt sie selbst und wird vor dem Limit langsamer: Darüber hinaus sperrt die SNCF den Schlüssel für Stunden.
 
 ### 2. Integration ausfüllen
@@ -33,7 +35,7 @@ Für einen Bahnhof kannst du Folgendes eingeben:
 
 - seinen **Namen**: „Rennes“, „Lyon Part Dieu“, „Paris Montparnasse“ — das erste Ergebnis der SNCF-Suche wird übernommen;
 - seinen **UIC-Code**: „87471003“;
-- seine **Kennung**: „stop_area:SNCF:87471003“.
+- seine **Kennung**: „stop_area:SNC:FR::LMU:7bdfb4d0-cb0a-11e8-8bfa-f784c1c7c611:“.
 
 Liefert der Name nicht den richtigen Bahnhof, nutze die Schaltfläche **Bahnhof suchen**: Sie zeigt die passenden Bahnhöfe mit ihrer Kennung, die du in das Streckenfeld kopierst.
 

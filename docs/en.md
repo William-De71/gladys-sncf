@@ -14,6 +14,8 @@ The data comes from the **official SNCF API**: real time for TGV INOUI, OUIGO, I
 2. Fill in your first name, last name and email, accept the terms of use.
 3. The key (a 36-character identifier, like `0f1e2d3c-4b5a-…`) arrives by email.
 
+If the page does not open (it has been down since the end of October 2026), write to the SNCF API team, [contact.api@sncf.fr](mailto:contact.api@sncf.fr).
+
 The free key allows **5 000 requests a day**. The integration counts them itself and slows down before the limit: past it, the SNCF blocks the key for hours.
 
 ### 2. Fill in the integration
@@ -33,7 +35,7 @@ For a station, type:
 
 - its **name**: "Rennes", "Lyon Part Dieu", "Paris Montparnasse" — the first result of the SNCF search is kept;
 - its **UIC code**: "87471003";
-- its **identifier**: "stop_area:SNCF:87471003".
+- its **identifier**: "stop_area:SNC:FR::LMU:7bdfb4d0-cb0a-11e8-8bfa-f784c1c7c611:".
 
 When the name does not give the right station, use the **Find a station** button: it lists the matching stations with their identifier, to copy into the trip field.
 

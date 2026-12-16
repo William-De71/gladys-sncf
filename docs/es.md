@@ -14,6 +14,8 @@ Los datos proceden de la **API oficial de SNCF**: tiempo real para TGV INOUI, OU
 2. Indica tu nombre, apellidos y correo electrónico, y acepta las condiciones de uso.
 3. La clave (un identificador de 36 caracteres, del tipo `0f1e2d3c-4b5a-…`) llega por correo electrónico.
 
+Si la página no se abre (no funciona desde finales de octubre de 2026), escribe al equipo de la API de SNCF, [contact.api@sncf.fr](mailto:contact.api@sncf.fr).
+
 La clave gratuita permite **5 000 peticiones al día**. La integración las cuenta ella misma y reduce el ritmo antes del límite: si se supera, SNCF bloquea la clave durante horas.
 
 ### 2. Rellenar la integración
@@ -33,7 +35,7 @@ Para una estación, puedes escribir:
 
 - su **nombre**: «Rennes», «Lyon Part Dieu», «Paris Montparnasse» — se toma el primer resultado de la búsqueda de SNCF;
 - su **código UIC**: «87471003»;
-- su **identificador**: «stop_area:SNCF:87471003».
+- su **identificador**: «stop_area:SNC:FR::LMU:7bdfb4d0-cb0a-11e8-8bfa-f784c1c7c611:».
 
 Si el nombre no da la estación correcta, usa el botón **Buscar una estación**: muestra las estaciones que coinciden con su identificador, para copiarlo en el campo del trayecto.
 

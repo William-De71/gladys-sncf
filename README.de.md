@@ -125,7 +125,7 @@ sequenceDiagram
   participant S as SNCF-API
   U->>G: Konfiguration (Schlüssel, Strecken) speichern
   G->>I: Konfiguration aktualisiert
-  I->>S: places / stop_areas (Bahnhöfe, einmal)
+  I->>S: pt_objects / stop_areas (Bahnhöfe, einmal)
   I->>G: publishDiscoveredDevices
   U->>G: Reiter Entdecken: Gerät hinzufügen
   G->>I: Gerät erstellt
@@ -168,9 +168,10 @@ Interner Schlüssel (außerhalb des Schemas): `last_language`. Aktionen des Mani
 
 ## Funktionsweise
 
-**Bahnhöfe.** Ein Name wird einmal gesucht (`places?type[]=stop_area`, erstes Ergebnis) und in
-`/data/stations.json` gespeichert; ein UIC-Code oder eine Kennung wird mit `stop_areas/<id>` geprüft.
-Haltestellenbereiche, nie Haltepunkte: Ein Haltepunkt ist ein Bahnsteig für eine Zugart und verpasst die anderen.
+**Bahnhöfe.** Ein Name wird einmal gesucht (`pt_objects?type[]=stop_area`, erstes Ergebnis; `places` lehnt seit dem 24.
+November 2026 gültige Schlüssel ab) und in `/data/stations.json` gespeichert. Ein UIC-Code oder eine alte Kennung
+`stop_area:SNCF:<Code>` wird über die Haltepunkte gesucht (`stop_points?filter=stop_point.has_code(UIC,<Code>)`), eine
+Kennung wird mit `stop_areas/<id>` geprüft. Haltestellenbereiche, nie Haltepunkte: Ein Haltepunkt ist ein Bahnsteig für eine Zugart und verpasst die anderen.
 
 **Züge.** `journeys` zwischen den beiden Haltestellenbereichen mit `max_nb_transfers=0` und `direct_path=none`;
 der Zug ist der einzige Abschnitt `public_transport` (die Antwort umrahmt ihn mit `crow_fly`-Abschnitten der Länge

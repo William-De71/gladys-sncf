@@ -499,6 +499,7 @@ function readBoard(station) {
     stopArea: station.id,
     fromDatetime: toNavitiaDate(Date.now()),
     count: BOARD_COUNT.max + 4,
+    rapidTransit: false,
   });
 }
 
