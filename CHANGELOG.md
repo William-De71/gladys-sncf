@@ -5,6 +5,12 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [Semantic Versioning](https://semver.org/). This file is generated at
 each release from the Conventional Commits: do not edit it by hand.
 
+## [1.3.3] - 2026-12-16
+
+### Fixed
+
+- read the new SNCF API format (train numbers, station search, UIC codes) ([24fbf09](https://github.com/William-De71/gladys-sncf/commit/24fbf09925d9acb43807775b3be4f52377172fa0))
+
 ## [1.3.2] - 2026-12-11
 
 ### Fixed
@@ -52,6 +58,7 @@ each release from the Conventional Commits: do not edit it by hand.
 
 * SNCF trains in real time: trip devices, delay and cancellation scenes, dashboard widgets ([40932a1](https://github.com/William-De71/gladys-sncf/commit/40932a1343f12545a4cee809827f0c748c7f81a1))
 
+[1.3.3]: https://github.com/William-De71/gladys-sncf/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/William-De71/gladys-sncf/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/William-De71/gladys-sncf/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/William-De71/gladys-sncf/compare/v1.2.0...v1.3.0
